@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mohammad Farhat</title>
+    <meta
+      name="description"
+      content="Mohammad Farhat — Informatics and ML systems."
+    />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root[data-theme="dark"] {
+        --bg: #151515;
+        --fg: #eae7e1;
+        --muted: #8a867e;
+        --faint: #524f49;
+        --border: #2a2926;
+        --vignette: rgba(21, 21, 21, 0.78);
+        --cell-rgb: 234, 231, 225;
+      }
+
+      :root[data-theme="light"] {
+        --bg: #f4f1ea;
+        --fg: #1b1a18;
+        --muted: #6c6860;
+        --faint: #a8a399;
+        --border: #dfd9cd;
+        --vignette: rgba(244, 241, 234, 0.78);
+        --cell-rgb: 27, 26, 24;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        background-color: var(--bg);
+        color: var(--fg);
+        font-family: "Newsreader", Georgia, serif;
+        -webkit-font-smoothing: antialiased;
+        transition: background-color 180ms ease, color 180ms ease;
+      }
+
+      #ca-canvas {
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100vh;
+        display: block;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 2;
+        opacity: 0.03;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      }
+
+      .wrap {
+        position: relative;
+        z-index: 1;
+        min-height: 100vh;
+        max-width: 680px;
+        margin: 0 auto;
+        padding: 40px 28px;
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+      }
+
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 12px;
+        color: var(--faint);
+        user-select: none;
+      }
+
+      button {
+        background: none;
+        border: none;
+        padding: 0;
+        font: inherit;
+        color: var(--muted);
+        cursor: pointer;
+        transition: color 140ms ease;
+      }
+
+      button:hover,
+      button:focus-visible {
+        color: var(--fg);
+        outline: none;
+      }
+
+      main {
+        align-self: center;
+        padding: 40px 24px 40px 0;
+        background: radial-gradient(
+          ellipse at 35% 50%,
+          var(--vignette) 0%,
+          transparent 82%
+        );
+      }
+
+      h1 {
+        margin: 0 0 8px 0;
+        font-size: clamp(28px, 4vw, 36px);
+        font-weight: 400;
+        letter-spacing: -0.015em;
+        line-height: 1.2;
+      }
+
+      .affil {
+        margin: 0 0 24px 0;
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .bio {
+        margin: 0 0 28px 0;
+        font-size: 20px;
+        line-height: 1.55;
+        color: var(--fg);
+        max-width: 540px;
+      }
+
+      .links {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px 14px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border);
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 13px;
+      }
+
+      .links a {
+        color: var(--muted);
+        text-decoration: none;
+        transition: color 140ms ease;
+      }
+
+      .links a:hover,
+      .links a:focus-visible {
+        color: var(--fg);
+        outline: none;
+      }
+
+      .sep {
+        color: var(--faint);
+        user-select: none;
+      }
+
+      .email {
+        margin-top: 14px;
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .email a {
+        color: var(--muted);
+        text-decoration: none;
+        transition: color 140ms ease;
+      }
+
+      .email a:hover {
+        color: var(--fg);
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="ca-canvas" aria-hidden="true"></canvas>
+
+    <div class="wrap">
+      <div class="top">
+        <button id="theme-btn">paper</button>
+      </div>
+
+      <main>
+        <h1>Mohammad Farhat</h1>
+        <p class="affil">NUS High School of Mathematics and Science · Singapore</p>
+        <p class="bio">Informatics and ML systems.</p>
+
+        <nav class="links" aria-label="Links">
+          <a href="https://github.com/JuniorHat78" target="_blank" rel="noopener">github</a>
+          <span class="sep">·</span>
+          <a href="quotes/">quotes</a>
+        </nav>
+
+        <div class="email" id="contact"></div>
+      </main>
+
+      <div></div>
+    </div>
+
+    <script src="bg.js"></script>
+    <script>
+      (function () {
+        const root = document.documentElement;
+        const themeBtn = document.getElementById("theme-btn");
+        const contact = document.getElementById("contact");
+
+        if (contact) {
+          const addr = atob("aDIxMTAxMDNAbnVzaGlnaC5lZHUuc2c=");
+          const a = document.createElement("a");
+          a.href = "mailto:" + addr;
+          a.textContent = addr;
+          contact.appendChild(a);
+        }
+
+        try {
+          const saved = localStorage.getItem("commonplace_theme");
+          if (saved === "light" || saved === "dark") {
+            root.dataset.theme = saved;
+            themeBtn.textContent = saved === "dark" ? "paper" : "ink";
+          }
+        } catch (_) {}
+
+        function toggleTheme() {
+          const next = root.dataset.theme === "dark" ? "light" : "dark";
+          root.dataset.theme = next;
+          themeBtn.textContent = next === "dark" ? "paper" : "ink";
+          try {
+            localStorage.setItem("commonplace_theme", next);
+          } catch (_) {}
+        }
+        themeBtn.addEventListener("click", toggleTheme);
+
+        window.addEventListener("keydown", (e) => {
+          if (e.metaKey || e.ctrlKey || e.altKey) return;
+          if (e.key === "t" || e.key === "T") toggleTheme();
+          else if (e.key === "r" || e.key === "R") window.HomeBG.reseed();
+        });
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quotes</title>
+    <meta
+      name="description"
+      content="A personal collection of quotes paired with deterministic generative ink drawings."
+    />
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <canvas id="art-canvas" aria-hidden="true"></canvas>
+
+    <div class="shell">
+      <header class="topbar">
+        <div class="meta-left">
+          <span class="plate-index" id="plate-index">01 / 18</span>
+          <span class="sep">·</span>
+          <button class="meta-btn" id="replot-btn" title="Replay generative drawing (R)">
+            <span id="plate-mode">attractor</span>
+            <span class="seed-hex" id="plate-seed">0x00000000</span>
+          </button>
+        </div>
+        <nav class="controls" aria-label="Quote navigation">
+          <button class="nav-btn" id="prev">prev</button>
+          <button class="nav-btn" id="rand">random</button>
+          <button class="nav-btn" id="next">next</button>
+          <span class="sep">·</span>
+          <button class="nav-btn" id="index-btn">index</button>
+          <button class="nav-btn" id="theme-btn">paper</button>
+        </nav>
+      </header>
+
+      <main class="stage">
+        <article class="quote-block">
+          <blockquote class="quote-text" id="quote-text"></blockquote>
+          <footer class="quote-footer">
+            <span class="quote-author" id="quote-author"></span>
+            <button class="expand-btn" id="expand-btn" hidden>read full</button>
+          </footer>
+        </article>
+      </main>
+
+      <footer class="bottombar">
+        <span class="keys-hint">← / → navigate · space random · i index · r replot · t theme · e expand</span>
+        <div class="meta-left">
+          <a class="gh-link" href="../">home</a>
+          <span class="sep">·</span>
+          <a class="gh-link" href="https://github.com/JuniorHat78" target="_blank" rel="noopener">github/JuniorHat78</a>
+        </div>
+      </footer>
+    </div>
+
+    <div class="index-overlay" id="index-overlay" hidden>
+      <div class="index-inner">
+        <div class="index-header">
+          <span class="index-title">Index</span>
+          <button class="nav-btn" id="index-close">close (esc)</button>
+        </div>
+        <ol class="index-list" id="index-list"></ol>
+      </div>
+    </div>
+
+    <script src="js/plotter.js"></script>
+    <script src="js/script.js"></script>
+  </body>
+</html>
